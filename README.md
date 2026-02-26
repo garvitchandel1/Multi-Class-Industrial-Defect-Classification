@@ -149,3 +149,7 @@ Edge deployment benchmarking
 Dynamic cost matrix learning
 
 Real factory validation
+
+## 👤 Author
+
+**Garvit Chandel**  
