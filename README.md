@@ -1,155 +1,221 @@
-Cost-Sensitive Multi-Class Industrial Defect Classification
-📌 Overview
+# Cost-Sensitive Industrial Defect Classification
 
-This project builds an economically optimized deep learning system for automated steel surface inspection.
+Economically optimized deep learning system for automated **steel surface defect detection** that minimizes **operational loss instead of maximizing raw accuracy**.
 
-Instead of optimizing purely for classification accuracy, the system incorporates:
+---
 
-A misclassification cost matrix
+## 🚀 Key Highlights
 
-Expected cost minimization
+- 93.48% validation accuracy using **ResNet18**
+- **31.5% reduction in operational cost**
+- **Cost-sensitive inference pipeline**
+- **Probability calibration (temperature scaling)**
+- **Grad-CAM explainability**
+- **Real-time inference benchmarking**
+- **Factory-scale economic simulation**
 
-Probability calibration (temperature scaling)
+---
 
-Factory-scale economic simulation
+## 📌 Problem Motivation
 
-Grad-CAM explainability
+Traditional defect classification systems optimize **accuracy**, but real factories care about **economic loss**.
 
-Real-time latency benchmarking
+Missing a critical defect can cost significantly more than a false alarm.
 
-The objective is to minimize operational loss rather than maximize raw accuracy.
+This project reframes defect detection as a **cost-minimization problem** by integrating:
 
-🗂 Dataset
+- Misclassification cost matrix
+- Expected cost minimization
+- Probability calibration
+- Production-scale simulation
 
-Severstal Steel Surface Defect Dataset
+---
 
-12,568 training images
+## 🗂 Dataset
 
-Converted from segmentation to 5-class classification:
-| Class ID | Label                |
-| -------- | -------------------- |
-| 0        | No Defect            |
-| 1        | Defect Type 1        |
-| 2        | Defect Type 2 (Rare) |
-| 3        | Defect Type 3        |
-| 4        | Defect Type 4        |
-Class imbalance handled explicitly through evaluation and decision optimization.
+**Severstal Steel Surface Defect Dataset**
 
-🧠 Model Architecture
+- 12,568 training images
+- Originally segmentation labels
+- Converted to **5-class classification**
 
-Backbone: ResNet18 (ImageNet pretrained)
+| Class | Label |
+|------|------|
+| 0 | No Defect |
+| 1 | Defect Type 1 |
+| 2 | Defect Type 2 (Rare) |
+| 3 | Defect Type 3 |
+| 4 | Defect Type 4 |
 
-Input Size: 224×224
+Class imbalance is handled through **decision optimization instead of naive resampling**.
 
-Output: 5-class softmax
+---
 
-Optimizer: Adam (LR scheduler applied)
+## 🧠 Model Architecture
 
-Training: 10 epochs
+Backbone: **ResNet18 (ImageNet pretrained)**  
 
-Final Model Performance
-🎯 Validation Accuracy
+Input size: **224 × 224**
 
-| Metric                    | Value      |
-| ------------------------- | ---------- |
-| Final Validation Accuracy | **93.48%** |
-| Validation Loss           | 0.205      |
+Output layer: **5-class softmax**
 
+### Training Setup
 
-💰 Cost-Sensitive Evaluation
-Cost Matrix Applied
+- Optimizer: Adam  
+- Learning rate scheduler  
+- Training epochs: 10  
 
-High penalty for missed defects
+---
 
-Moderate penalty for defect-type confusion
+## ⚙️ System Pipeline
 
-Lower penalty for false alarms
+Images → Preprocessing → CNN Feature Extraction → Softmax Probabilities → Temperature Scaling Calibration → Cost-Based Decision Rule → Industrial Cost Evaluation → Factory Simulation
 
-📈 Total Validation Cost Comparison
-| Strategy                    | Total Cost |
-| --------------------------- | ---------- |
-| Argmax (Accuracy-based)     | **12,965** |
-| Cost-Based (Uncalibrated)   | 9,825      |
-| **Calibrated + Cost-Based** | **8,885**  |
+---
 
+## 🎯 Model Performance
 
-✅ Cost Reduction
-12,965→8,885
+| Metric | Value |
+|------|------|
+| Validation Accuracy | **93.48%** |
+| Validation Loss | **0.205** |
 
-31.5% reduction in operational loss
+---
 
-🏭 Factory Simulation (10,000 Items/Day)
+## 💰 Cost-Sensitive Optimization
 
-| Strategy              | Cost per Item | Daily Cost |
-| --------------------- | ------------- | ---------- |
-| Argmax                | 5.16          | 51,571     |
-| Calibrated Cost-Based | 3.53          | 35,342     |
-| **Daily Savings**     | —             | **16,229** |
+A **misclassification cost matrix** is introduced:
 
-Projected Annual Savings:
+- High penalty for **missed defects**
+- Moderate penalty for **defect-type confusion**
+- Lower penalty for **false alarms**
 
-16,229×365≈5.9M(simulatedunits)
+---
 
-🔎 Cost Breakdown by True Class
-| Class    | Argmax Cost | Calibrated Cost-Based |
-| -------- | ----------- | --------------------- |
-| 0        | 975         | 2045                  |
-| 1        | 1640        | 1060                  |
-| 2 (Rare) | 2040        | 740                   |
-| 3        | 7080        | 4080                  |
-| 4        | 1230        | 960                   |
+## 📊 Cost Comparison
 
-Most savings came from reducing high-cost defect misses (Class 2 & 3).
+| Strategy | Total Validation Cost |
+|---------|----------------------|
+| Argmax (Accuracy-based) | 12,965 |
+| Cost-Based | 9,825 |
+| Calibrated Cost-Based | **8,885** |
 
-📏 Calibration
+### Result
 
-Temperature Scaling applied
+**31.5% reduction in operational loss**
 
-Optimal Temperature: 1.1087
+Cost reduced from **12,965 → 8,885**
 
-Reliability diagram shows improved confidence alignment
+---
 
-Calibration significantly improved cost-sensitive decisions.
+## 🏭 Factory Simulation
 
-🔍 Explainability (Grad-CAM)
+Simulated **10,000 items per day production line**
 
-Localized defect region focus
+| Strategy | Cost per Item | Daily Cost |
+|---------|---------------|-----------|
+| Accuracy-based | 5.16 | 51,571 |
+| Cost-optimized | **3.53** | **35,342** |
 
-No background shortcut learning
+### Daily Savings
 
-Even misclassifications showed spatially meaningful attention
+**16,229**
 
-Confirms industrial reliability.
+### Annual Savings
 
-⚡ Deployment Metrics
-| Metric               | Value            |
-| -------------------- | ---------------- |
-| Single Image Latency | 2.85 ms          |
-| FPS                  | 350              |
-| Batch Throughput     | 1,238 images/sec |
+Approximately **5.9M simulated units**
 
-🧠 Key Insights
+---
 
-Accuracy ≠ Economic Optimality
+## 📏 Probability Calibration
 
-Cost-based decision without calibration can worsen outcomes
+Temperature scaling applied to improve probability reliability.
 
-Calibration significantly improves expected cost minimization
+Optimal temperature:
 
-Economically optimized inference reduced operational loss by 31%
+**T = 1.1087**
 
-🚀 Future Improvements
+Calibration improved **cost-sensitive decision making**.
 
-Cross-validation
+---
 
-Multi-architecture comparison (EfficientNet, ConvNeXt)
+## 🔍 Explainability
 
-Edge deployment benchmarking
+Grad-CAM visualization shows:
 
-Dynamic cost matrix learning
+- Model focuses on **true defect regions**
+- No **background shortcut learning**
+- Misclassifications still show **meaningful attention maps**
 
-Real factory validation
+This increases **industrial trustworthiness of predictions**.
+
+---
+
+## ⚡ Inference Performance
+
+| Metric | Value |
+|------|------|
+| Single Image Latency | **2.85 ms** |
+| FPS | **350** |
+| Batch Throughput | **1238 images/sec** |
+
+Suitable for **real-time factory inspection systems**.
+
+---
+
+## 🧠 Key Insights
+
+- **Accuracy ≠ Economic optimality**
+- Calibration significantly improves **cost-based decision rules**
+- Rare defect detection provides **largest economic benefit**
+- Cost-aware inference reduced operational loss by **31%**
+
+---
+
+## 📂 Repository Structure
+
+project/
+
+data/
+
+notebooks/
+
+src/
+
+train.py
+
+calibration.py
+
+cost_evaluation.py
+
+factory_simulation.py
+
+gradcam.py
+
+models/
+
+results/
+
+cost_analysis/
+
+reliability_diagram/
+
+gradcam_examples/
+
+README.md
+
+---
+
+## 🚀 Future Improvements
+
+- Cross-validation experiments
+- EfficientNet / ConvNeXt comparison
+- Edge deployment benchmarking
+- Dynamic cost matrix learning
+- Real factory validation
+
+---
 
 ## 👤 Author
 
-**Garvit Chandel**  
+**Garvit Chandel**
